@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Live Stock</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding: 40px; }
+        .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; max-width: 800px; margin: auto; }
+        .box { border: 2px solid red; padding: 20px; border-radius: 10px; background: #fffafa; }
+        .num { font-size: 30px; color: red; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>🏥 {{ center.name }} Stock Status</h1>
+    <p>Location: {{ center.location }}</p>
+    <div class="grid">
+        {% for group, count in blood_counts.items() %}
+        <div class="box">
+            <div>{{ group }}</div>
+            <div class="num">{{ count }}</div>
+            <div>Units</div>
+        </div>
+        {% endfor %}
+    </div>
+    <br><a href="/centers">← Back to Centers</a>
+</body>
+</html>

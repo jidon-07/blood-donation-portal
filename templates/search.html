@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+</head>
+
+<body class="animate__animated animate__fadeIn">
+
+<h1 class="neon-title">SEARCH BLOOD</h1>
+
+<form>
+
+<input name="blood_group" placeholder="Enter Blood Group">
+
+<button class="neon-btn neon-green">SEARCH</button>
+
+</form>
+
+{% if donors %}
+
+<table class="animate__animated animate__fadeInUp">
+
+<tr>
+
+<th>Name</th>
+<th>Blood</th>
+<th>Hospital</th>
+<th>Action</th>
+
+</tr>
+
+{% for d in donors %}
+
+<tr>
+
+<td>{{ d.name }}</td>
+
+<td style="color:#39FF14">{{ d.blood_group }}</td>
+
+<td>
+
+<form action="/apply/{{ d.id }}" method="POST">
+
+<select name="hospital_id">
+
+{% for h in hospitals %}
+
+<option value="{{ h.id }}">{{ h.name }}</option>
+
+{% endfor %}
+
+</select>
+
+</td>
+
+<td>
+
+<button class="neon-btn neon-pink">SEND EMAIL</button>
+
+</form>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endif %}
+
+</body>
+</html>

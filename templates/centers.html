@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        body { background: #050505; color: white; font-family: sans-serif; padding: 50px; }
+        h1 { color: #00f2ff; text-shadow: 0 0 15px #00f2ff; text-align: center; animation: fadeInDown 1s; }
+        .center-card { border: 1px solid #00f2ff; background: rgba(0,242,255,0.05); padding: 25px; border-radius: 15px; margin: 15px 0; transition: 0.5s; animation: fadeInUp 1.5s; text-align: center; }
+        .center-card:hover { background: #00f2ff; color: #000; box-shadow: 0 0 25px #00f2ff; transform: scale(1.03); }
+    </style>
+</head>
+<body class="animate__animated animate__fadeIn">
+    <h1>🏥 TAMIL NADU BLOOD CENTERS</h1>
+    <div style="max-width: 800px; margin: auto;">
+        {% for center in centers %}
+        <div class="center-card">
+            <h3>{{ center.name }}</h3>
+            <p>📍 {{ center.location }}</p>
+        </div>
+        {% endfor %}
+    </div>
+    <br><center><a href="/" style="color:white; text-decoration:none; border:1px solid #fff; padding:10px 20px; border-radius:5px;">BACK HOME</a></center>
+</body>
+</html>
